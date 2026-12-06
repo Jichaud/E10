@@ -189,16 +189,16 @@ $("#btnSiguienteDirectores").click(function () {
     segundoTramoDesde = 101679575.26;
     segundoTramoHasta = 1016795752.62;
     segundoTramoFijo = 25419893.82;
-    segundoTramoExcedente = 101679575.26;
+    segundoTramoExcedente = 1016795752.62;
     tercerTramoDesde = 1016795752.62;
     tercerTramoFijo = 299954747.02;
-    tercerTamoExcedente = 101679575.26;
+    tercerTamoExcedente = 1016795752.62;
   } else if ($("#regRet").val() == 2026) {
     primerTramoHasta = 133514185.74;
     segundoTramoDesde = 133514185.74;
     segundoTramoHasta = 1335141857.38;
     segundoTramoFijo = 33378546.43;
-    segundoTramoExcedente = 1335141857.38;
+    segundoTramoExcedente = 133514185.74;
     tercerTramoDesde = 1335141857.38;
     tercerTramoFijo = 393866847.93;
     tercerTamoExcedente = 1335141857.38;
