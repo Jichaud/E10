@@ -1,255 +1,424 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Estudio Diez - Eventos y Capacitación" />
+  <meta name="author" content="Estudio Diez - Consultores Impositivos" />
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="Estudio Diez - Eventos">
-  <meta name="author" content="Estudio Diez - Consultores Impositivos">
+  <link rel="icon" type="image/png" href="images/favicon-32x32.png" />
 
-  <link rel="icon" type="image/png" href="images/favicon-32x32.png">
+  <title>Estudio Diez - Eventos | Departamento de Capacitación</title>
 
-  <title>Estudio Diez - Eventos</title>
+  <!-- Google Fonts: Plus Jakarta Sans e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500" rel="stylesheet">
+  <!-- Bootstrap CSS (Reemplazar href por el CDN de v6.0.0-alpha.2 desde getbootstrap.com) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
 
-  <!-- Custom styles for this template -->
-  <link href="../css/modern-business.css" rel="stylesheet">
-
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-
-  <!-- Bootstrap icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
 
   <style>
-    .h1-a {
-      font-family: 'Helvetica', sans-serif;
-      font-size: 25px;
-    }
-
-    .h2-a {
-      font-family: 'Helvetica', sans-serif;
-      font-size: 15px;
-    }
-
-    .h3-a {
-      font-family: 'Roboto', sans-serif;
-      font-size: 1rem;
-      color: dimgrey;
-    }
-
-    .h4-a {
-      font-family: 'Roboto', sans-serif;
-      font-size: 20px;
-      font-weight: 400;
+    :root {
+      --ed-bg-soft: #F8FAFC;
+      --ed-surface: #FFFFFF;
+      --ed-primary: #2B5B7A;        /* Azul institucional sereno */
+      --ed-primary-hover: #1E4259;
+      --ed-primary-soft: #EBF3F8;   /* Azul pastel muy suave */
+      --ed-accent-sage: #2E6F5E;    /* Verde salvia profesional */
+      --ed-accent-sage-soft: #E9F3F0;
+      --ed-text-main: #1E293B;
+      --ed-text-muted: #64748B;
+      --ed-border: #E2E8F0;
     }
 
     body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--ed-bg-soft);
+      color: var(--ed-text-main);
+      padding-top: 76px;
       overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    h1, h2, h3, h4, h5, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ed-text-main);
+    }
+
+    /* Navbar translúcida */
+    .navbar-ed {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ed-border);
+    }
+
+    .navbar-ed .nav-link {
+      color: var(--ed-text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.5rem;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .navbar-ed .nav-link:hover,
+    .navbar-ed .nav-link.active {
+      background-color: var(--ed-primary-soft);
+      color: var(--ed-primary);
+    }
+
+    .dropdown-menu {
+      border: 1px solid var(--ed-border);
+      border-radius: 0.85rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      padding: 0.5rem;
+    }
+
+    .dropdown-item {
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--ed-primary-soft);
+      color: var(--ed-primary);
+    }
+
+    /* Cabecera suave */
+    .page-header {
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--ed-bg-soft) 100%);
+      border-bottom: 1px solid var(--ed-border);
+    }
+
+    .badge-soft-primary {
+      background-color: var(--ed-primary-soft);
+      color: var(--ed-primary);
+      font-weight: 600;
+    }
+
+    .badge-soft-sage {
+      background-color: var(--ed-accent-sage-soft);
+      color: var(--ed-accent-sage);
+      font-weight: 600;
+    }
+
+    /* Tarjeta principal de evento */
+    .event-featured-card {
+      background-color: var(--ed-surface);
+      border: 1px solid var(--ed-border);
+      border-radius: 1.35rem;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.035);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .event-featured-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.07);
+    }
+
+    .event-banner-wrapper {
+      background-color: var(--ed-primary-soft);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .event-banner-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Avatares circulares */
+    .speaker-avatar {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 50%;
+      background-color: var(--ed-primary-soft);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .speaker-avatar:hover {
+      transform: scale(1.08);
+    }
+
+    /* Botón institucional */
+    .btn-ed-primary {
+      background-color: var(--ed-primary);
+      color: #FFFFFF;
+      border: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ed-primary:hover {
+      background-color: var(--ed-primary-hover);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(43, 91, 122, 0.2);
+    }
+
+    /* Footer moderno */
+    .footer-ed {
+      background-color: #1E293B;
+      color: #CBD5E1;
+    }
+
+    .footer-ed h6 {
+      color: #FFFFFF;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .footer-ed a {
+      color: #94A3B8;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .footer-ed a:hover {
+      color: #FFFFFF;
     }
   </style>
-
 </head>
 
 <body>
 
-  <!-- Navigation -->
-  <div class="container">
-    <nav class="navbar fixed-top navbar-expand-lg h3-a bg-body-tertiary">
+  <!-- Navegación -->
+  <nav class="navbar fixed-top navbar-expand-lg navbar-ed py-2">
+    <div class="container">
       <a class="navbar-brand" href="index.html">
-        <img src="images/logo-ed-siglas.png" class="ms-3 img-fluid" width="100rem" alt="Estudio Diez">
+        <img src="images/logo-ed-siglas.png" class="img-fluid" style="width: 95px;" alt="Estudio Diez" />
       </a>
-      <button class="navbar-toggler ms-2 me-2" type="button" data-bs-toggle="collapse"
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
         aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon text-dark"></span>
+        <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav">
-          <li class="nav-item dropdown pt-2">
-            <a class="nav-link dropdown-toggle text-dark ms-2" href="#" id="navbarDropdown" role="button"
-              data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+        <ul class="navbar-nav align-items-lg-center gap-1">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Estudio
             </a>
-            <div class="dropdown-menu alert alert-info me-2 ms-2" aria-labelledby="navbarDropdown">
-              <a class="dropdown-item" href="perfil.html">Perfil</a>
-              <a class="dropdown-item" href="organizacion.html">Organización</a>
-              <a class="dropdown-item" href="socios.html">Socios</a>
-            </div>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="perfil.html">Perfil</a></li>
+              <li><a class="dropdown-item" href="organizacion.html">Organización</a></li>
+              <li><a class="dropdown-item" href="socios.html">Socios</a></li>
+            </ul>
           </li>
-          <li class="nav-item dropdown pt-2">
-            <a class="nav-link dropdown-toggle text-dark ms-2" href="#" id="navbarDropdown" role="button"
-              data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Servicios
             </a>
-            <div class="dropdown-menu alert alert-secondary me-2 ms-2" aria-labelledby="navbarDropdown">
-              <a class="dropdown-item" href="impositivo.html">Impositivo</a>
-              <a class="dropdown-item" href="contable.html">Contable</a>
-              <a class="dropdown-item" href="juridico.html">Jurídico</a>
-            </div>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="impositivo.html">Impositivo</a></li>
+              <li><a class="dropdown-item" href="contable.html">Contable</a></li>
+              <li><a class="dropdown-item" href="juridico.html">Jurídico</a></li>
+            </ul>
           </li>
-          <li class="nav-item dropdown pt-2">
-            <a class="nav-link dropdown-toggle text-dark ms-2" href="#" id="navbarDropdown" role="button"
-              data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Capacitación
             </a>
-            <div class="dropdown-menu alert alert-success me-2 ms-2" aria-labelledby="navbarDropdown">
-              <a class="dropdown-item" href="eventos.html">Eventos</a>
-              <hr class="bg-success">
-              <a class="dropdown-item" href="suscriptores.html">Suscriptores</a>
-            </div>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item active" href="eventos.html">Eventos</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="suscriptores.html">Suscriptores</a></li>
+            </ul>
           </li>
-          <li class="nav-item pt-2">
-            <a class="nav-link text-dark ms-2" href="publicaciones.html">Publicaciones</a>
-          </li>
-          <li class="nav-item pt-2">
-            <a class="nav-link text-dark ms-2" href="sitios-de-interes.html">Sitios de interés</a>
-          </li>
-          <li class="nav-item pt-2">
-            <a class="nav-link text-dark ms-2" href="contact.html">Contacto</a>
-          </li>
-          <li class="nav-item pt-2">
-            <a class="nav-link text-dark ms-2" href="blog.html">Blog</a>
+          <li class="nav-item"><a class="nav-link" href="publicaciones.html">Publicaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="sitios-de-interes.html">Sitios de interés</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-ed-primary rounded-pill px-3 py-1.5 small" href="contact.html">Contacto</a>
           </li>
         </ul>
       </div>
-    </nav>
-  </div>
+    </div>
+  </nav>
 
-  <div class="col mt-4 pt-5">
-    <img src="images/encabezado-ciclo.jpg" class="img-fluid" style="opacity: 0.5;">
-  </div>
-
-  <!-- Page Content -->
-  <div class="container h3-a">
-
-
-
-    <!-- Page Heading/Breadcrumbs -->
-    <h1 class="mt-4 mb-3">Eventos
-      <small>Departamento de Capacitación</small>
-    </h1>
-
-    <!-- Ciclo -->
-    <div class="row">
-      <div class="col-sm-7">
-        <img class="img-fluid rounded mb-3" src="images/ciclo2026.webp" alt="Ciclo de Actualización Tributaria">
-      </div>
-      <div class="col-sm-5">
-        <div class="card border-0">
-          <div class="pt-3 text-center">
-        <img src="images/NGED.png" alt="Gustavo Diez" class="mb-1"
-          data-bs-toggle="tooltip" data-bs-placement="top" title="Gustavo E. Diez" style="width: 7rem; opacity: 0.7" />
-        <img src="images/NAPC.png" alt="Alberto Coto"
-          class="mb-1 ms-1 me-1" data-bs-toggle="tooltip"
-          data-bs-placement="top" title="Alberto P. Coto" style="width: 7rem; opacity: 0.7" />
-        <div class="w-100 d-lg-none"></div>
-        <img src="images/NFJD.png" alt="Fernando Diez"
-          data-bs-toggle="tooltip" data-bs-placement="top" title="Fernando J. Diez" style="width: 7rem; opacity: 0.7" />
-        <img src="images/NPL.png" alt="Patricia Lange" data-bs-toggle="tooltip" data-bs-placement="top" title="Patricia Lange" style="width: 7rem; opacity: 0.7" />
+  <main>
+    <!-- Encabezado de Página -->
+    <header class="page-header py-5">
+      <div class="container">
+        <nav aria-label="breadcrumb" class="mb-2">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none" style="color: var(--ed-primary);">Inicio</a></li>
+            <li class="breadcrumb-item text-muted">Capacitación</li>
+            <li class="breadcrumb-item active" aria-current="page">Eventos</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mt-2">
+          <div>
+            <h1 class="display-6 fw-bold mb-1" style="letter-spacing: -0.02em;">Eventos</h1>
+            <p class="lead mb-0" style="color: var(--ed-text-muted); font-size: 1.1rem;">
+              Departamento de Capacitación · Estudio Diez
+            </p>
           </div>
-          <div class="card-body">
-            <h5 class="card-title">Ciclo de Actualización Tributaria 2026</h5>
-            <p class="card-text">Expositores: <br> C.P. Gustavo E. Diez <br> C.P. Alberto P. Coto <br> Abog. Fernando J.
-              Diez <br> C.P. Patricia Lange</p>
-            <a href="ciclo.html" class="btn btn-primary">Más detalles</a>
+          <span class="badge badge-soft-sage rounded-pill px-3 py-2 align-self-start align-self-md-end">
+            <i class="bi bi-calendar-event me-1"></i>Inscripciones abiertas 2027
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sección Principal: Evento Destacado -->
+    <section class="py-5">
+      <div class="container">
+        <div class="event-featured-card">
+          <div class="row g-0">
+            
+            <!-- Columna Imagen -->
+            <div class="col-lg-7">
+              <div class="event-banner-wrapper">
+                <a href="ciclo.html" class="d-block w-100 h-100">
+                  <img src="images/ciclo2027.webp" alt="Ciclo de Actualización Tributaria" class="img-fluid" />
+                </a>
+              </div>
+            </div>
+
+            <!-- Columna Información y Expositores -->
+            <div class="col-lg-5">
+              <div class="p-4 p-xl-5 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="badge badge-soft-primary rounded-pill px-3 py-1">MODALIDAD STREAMING</span>
+                    <span class="badge badge-soft-sage rounded-pill px-3 py-1">2027</span>
+                  </div>
+
+                  <h2 class="h3 fw-bold mb-3">
+                    <a href="ciclo.html" class="text-decoration-none text-dark">
+                      Ciclo de Actualización Tributaria 2027
+                    </a>
+                  </h2>
+
+                  <p class="small mb-4" style="color: var(--ed-text-muted); line-height: 1.65;">
+                    Actualización permanente en materia impositiva y previsional para profesionales en ciencias económicas, con envío semanal de novedades y reuniones en vivo.
+                  </p>
+
+                  <!-- Expositores -->
+                  <div class="mb-4">
+                    <span class="small text-uppercase fw-semibold d-block mb-3" style="color: var(--ed-text-muted); letter-spacing: 0.04em;">
+                      Expositores
+                    </span>
+
+                    <!-- Avatares en fila -->
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                      <img src="images/NGED.png" alt="Gustavo Diez" class="speaker-avatar" data-bs-toggle="tooltip" title="C.P. Gustavo E. Diez" />
+                      <img src="images/NAPC.png" alt="Alberto Coto" class="speaker-avatar" data-bs-toggle="tooltip" title="C.P. Alberto P. Coto" />
+                      <img src="images/NFJD.png" alt="Fernando Diez" class="speaker-avatar" data-bs-toggle="tooltip" title="Abog. Fernando J. Diez" />
+                      <img src="images/NPL.png" alt="Patricia Lange" class="speaker-avatar" data-bs-toggle="tooltip" title="C.P. Patricia Lange" />
+                    </div>
+
+                    <!-- Lista limpia de nombres -->
+                    <ul class="list-unstyled small d-flex flex-column gap-1 mb-0" style="color: var(--ed-text-main);">
+                      <li><i class="bi bi-dot text-primary"></i><strong>C.P. Gustavo E. Diez</strong></li>
+                      <li><i class="bi bi-dot text-primary"></i><strong>C.P. Alberto P. Coto</strong></li>
+                      <li><i class="bi bi-dot text-primary"></i><strong>C.P. Patricia Lange</strong></li>
+                      <li><i class="bi bi-dot text-primary"></i><strong>Abog. Fernando J. Diez</strong></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Botón de acción -->
+                <div class="pt-3 border-top">
+                  <a href="ciclo.html" class="btn btn-ed-primary rounded-pill px-4 py-2 w-100">
+                    Más detalles y calendario <i class="bi bi-arrow-right ms-2"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
-    </div>
-    <!-- fin Ciclo -->
-
-  </div> <!-- /.container -->
-  <hr>
+    </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="py-5 bg-dark h3-a">
+  <footer class="footer-ed pt-5 pb-4 mt-auto">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-3 mb-4">
-          <div class="list-group">
-            <a
-              class="list-group-item list-group-item-action list-group-item-primary card-link fw-normal lead px-3 py-3">Estudio</a>
-            <a class="list-group-item list-group-item-action px-3 py-3"
-              href="https://www.estudiodiez.com/perfil.html">Perfil</a>
-            <a class="list-group-item list-group-item-action px-3 py-3"
-              href="https://www.estudiodiez.com/organizacion.html">Organización</a>
-            <a class="list-group-item list-group-item-action px-3 py-3"
-              href="https://www.estudiodiez.com/socios.html">Socios</a>
-            <a class="list-group-item list-group-item-action px-3 py-3"
-              href="https://www.estudiodiez.com/publicaciones.html">Publicaciones</a>
-          </div>
+      <div class="row g-4 pb-4">
+        <div class="col-6 col-lg-3">
+          <h6 class="small text-uppercase mb-3">Estudio</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="https://www.estudiodiez.com/perfil.html">Perfil</a></li>
+            <li><a href="https://www.estudiodiez.com/organizacion.html">Organización</a></li>
+            <li><a href="https://www.estudiodiez.com/socios.html">Socios</a></li>
+            <li><a href="https://www.estudiodiez.com/publicaciones.html">Publicaciones</a></li>
+          </ul>
         </div>
-        <div class="col-lg-3 mb-4">
-          <div class="list-group">
-            <a
-              class="list-group-item list-group-item-action list-group-item-dark card-link fw-normal lead px-3 py-3">Servicios</a>
-            <a class="list-group-item list-group-item-action px-3 py-3"
-              href="https://www.estudiodiez.com/impositivo.html">Impositivos</a>
-            <a class="list-group-item list-group-item-action px-3 py-3"
-              href="https://www.estudiodiez.com/contable.html">Contable</a>
-            <a class="list-group-item list-group-item-action px-3 py-3"
-              href="https://www.estudiodiez.com/juridico.html">Jurídicos</a>
-          </div>
+
+        <div class="col-6 col-lg-3">
+          <h6 class="small text-uppercase mb-3">Servicios</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="https://www.estudiodiez.com/impositivo.html">Impositivos</a></li>
+            <li><a href="https://www.estudiodiez.com/contable.html">Contable</a></li>
+            <li><a href="https://www.estudiodiez.com/juridico.html">Jurídicos</a></li>
+          </ul>
         </div>
-        <div class="col-lg-3 mb-4">
-          <div class="list-group">
-            <a
-              class="list-group-item list-group-item-action list-group-item-success card-link fw-normal lead px-3 py-3">Capacitación</a>
-            <a class="list-group-item list-group-item-action px-3 py-3"
-              href="https://www.estudiodiez.com/eventos.html">Eventos</a>
-            <a class="list-group-item list-group-item-action px-3 py-3"
-              href="https://www.estudiodiez.com/suscriptores.html">Suscriptores</a>
-          </div>
+
+        <div class="col-6 col-lg-3">
+          <h6 class="small text-uppercase mb-3">Capacitación</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="https://www.estudiodiez.com/eventos.html">Eventos</a></li>
+            <li><a href="https://www.estudiodiez.com/suscriptores.html">Suscriptores</a></li>
+          </ul>
         </div>
-        <div class="col-lg-3 mb-4">
-          <div class="list-group">
-            <a
-              class="list-group-item list-group-item-action list-group-item-warning fw-normal lead px-3 py-3">Conecta</a>
-            <a class="list-group-item list-group-item-action px-3 py-3"
-              href="https://www.estudiodiez.com/contact.html">Contacto</a>
-            <a class="list-group-item list-group-item-action px-3 py-3"
-              href="https://www.estudiodiez.com/sitios-de-interes.html">Link's de interés</a>
-            <a class="list-group-item list-group-item-action px-3 py-3" href="https://www.facebook.com/diezestudio"
-              target="_blank">Facebook</a>
-            <a class="list-group-item list-group-item-action px-3 py-3" href="https://www.youtube.com/@diezestudio"
-              target="_blank">Youtube</a>
-            <a class="list-group-item list-group-item-action px-3 py-3" href="https://twitter.com/diez_estudio"
-              target="_blank">Twitter</a>
-          </div>
+
+        <div class="col-6 col-lg-3">
+          <h6 class="small text-uppercase mb-3">Conecta</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="https://www.estudiodiez.com/contact.html">Contacto</a></li>
+            <li><a href="https://www.estudiodiez.com/sitios-de-interes.html">Links de interés</a></li>
+            <li class="pt-2 d-flex gap-3 fs-5">
+              <a href="https://www.facebook.com/diezestudio" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="https://www.youtube.com/@diezestudio" target="_blank" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+              <a href="https://twitter.com/diez_estudio" target="_blank" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            </li>
+          </ul>
         </div>
       </div>
-      <hr class="text-white">
-      <p class="m-0 text-end text-secondary">Copyright &copy;
-        <script>document.write(new Date().getFullYear());</script>. Estudio Diez - Consultores Impositivos. Buenos
-        Aires.
-        Argentina
-      </p>
+
+      <hr class="border-secondary border-opacity-25" />
+
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-secondary pt-2">
+        <span>Estudio Diez · Consultores Impositivos · Buenos Aires, Argentina</span>
+        <span>&copy; <span id="currentYear"></span> Todos los derechos reservados.</span>
+      </div>
     </div>
-    <!-- /.container -->
   </footer>
 
-  <!-- JavaScript Bundle with Popper -->
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
-    integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
-    crossorigin="anonymous"></script>
+  <!-- Bootstrap Bundle JS (Reemplazar src por el CDN de v6.0.0-alpha.2 desde getbootstrap.com) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 
-  <!-- Popovers -->
-  <script>const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]')
-    const popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl))
-  </script>
+  <script>
+    // Año dinámico en footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-  <script type="text/javascript">
-    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-      return new bootstrap.Tooltip(tooltipTriggerEl)
-    });
+    // Inicializar tooltips
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el));
   </script>
 
 </body>
