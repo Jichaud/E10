@@ -1,366 +1,627 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Estudio Diez - Área de Suscriptores" />
+  <meta name="author" content="Estudio Diez - Consultores Impositivos" />
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="Estudio Diez - Suscriptores">
-  <meta name="author" content="Estudio Diez - Consultores Impositivos">
+  <link rel="icon" type="image/png" href="images/favicon-32x32.png" />
+  <title>Estudio Diez - Suscriptores</title>
 
-  <link rel="icon" type="image/png" href="images/favicon-32x32.png">
-  <title>Estudio Diez - suscriptores</title>
+  <!-- Google Fonts: Plus Jakarta Sans e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
 
-  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500" rel="stylesheet">
+  <!-- Bootstrap CSS (Reemplazar href por el CDN de v6.0.0-alpha.2 desde getbootstrap.com) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
 
-  <!-- Custom styles for this template -->
-  <link href="css/modern-business.css" rel="stylesheet">
-
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-
-  <!-- Bootstrap icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
 
   <style>
-    .h2-a {
-      font-family: 'Helvetica', sans-serif;
-      font-size: 20px;
+    :root {
+      --ed-bg-soft: #F8FAFC;
+      --ed-surface: #FFFFFF;
+      --ed-primary: #2B5B7A;
+      /* Azul institucional sereno */
+      --ed-primary-hover: #1E4259;
+      --ed-primary-soft: #EBF3F8;
+      /* Azul pastel suave */
+      --ed-sage: #2E6F5E;
+      /* Verde salvia */
+      --ed-sage-soft: #E9F3F0;
+      --ed-amber: #92400E;
+      /* Ámbar cálido para avisos */
+      --ed-amber-soft: #FEF3C7;
+      --ed-coral: #9F1239;
+      /* Coral suave para fechas de cierre */
+      --ed-coral-soft: #FFF1F2;
+      --ed-text-main: #1E293B;
+      --ed-text-muted: #64748B;
+      --ed-border: #E2E8F0;
     }
 
-
-    .h3-a {
-      font-family: 'Roboto', sans-serif;
-      font-size: 1rem;
-      color: dimgrey;
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--ed-bg-soft);
+      color: var(--ed-text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    .h4-a {
-      font-family: 'Helvetica', sans-serif;
-      font-size: 3rem;
-      color: white;
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ed-text-main);
+    }
+
+    /* Barra superior limpia */
+    .topbar-ed {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ed-border);
+    }
+
+    .topbar-link {
+      color: var(--ed-text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .topbar-link:hover {
+      background-color: var(--ed-primary-soft);
+      color: var(--ed-primary);
+    }
+
+    /* Tarjetas suaves */
+    .card-soft {
+      background-color: var(--ed-surface);
+      border: 1px solid var(--ed-border);
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.025);
+    }
+
+    /* Inputs del login */
+    .form-control {
+      border-color: var(--ed-border);
+      background-color: #F8FAFC;
+      color: var(--ed-text-main);
+    }
+
+    .form-control:focus {
+      background-color: #FFFFFF;
+      border-color: var(--ed-primary);
+      box-shadow: 0 0 0 0.2rem rgba(43, 91, 122, 0.12);
+    }
+
+    .btn-ed-primary {
+      background-color: var(--ed-primary);
+      color: #FFFFFF;
+      border: none;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ed-primary:hover {
+      background-color: var(--ed-primary-hover);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(43, 91, 122, 0.2);
+    }
+
+    /* Tarjeta de aviso próxima reunión */
+    .notice-card {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 1.15rem;
+    }
+
+    /* Tarjeta de reunión en progreso */
+    .notice-reunion {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
+      border: 1px solid #8FD1B6;
+      border-left: 4px solid #2E6F5E;
+      border-radius: 1.15rem;
+    }
+
+    /* Tarjetas de reuniones */
+    .meeting-item {
+      background-color: var(--ed-surface);
+      border: 1px solid var(--ed-border);
+      border-radius: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .meeting-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+      border-color: #CBD5E1;
+    }
+
+    .date-pill-start {
+      background-color: var(--ed-sage-soft);
+      color: var(--ed-sage);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.6rem;
+    }
+
+    .date-pill-end {
+      background-color: var(--ed-coral-soft);
+      color: var(--ed-coral);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.6rem;
+    }
+
+    /* Botones de temario */
+    .btn-temario-active {
+      background-color: var(--ed-primary-soft);
+      color: var(--ed-primary);
+      border: 1px solid #C5DCE8;
+      font-weight: 600;
+      font-size: 0.8rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-temario-active:hover {
+      background-color: var(--ed-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-temario-disabled {
+      background-color: #F1F5F9;
+      color: #94A3B8;
+      border: 1px solid #E2E8F0;
+      font-weight: 500;
+      font-size: 0.8rem;
+      cursor: not-allowed;
     }
   </style>
-
 </head>
-
-<div id="streaming">
-
-</div>
-
-<header>
-  <!-- toast error message -->
-  <div aria-atomic="true" aria-live="polite"
-    class="position-relative toast text-bg-white top-0 start-50 translate-middle-x" data-bs-autohide="false"
-    data-bs-animation="true">
-    <div class="toast-header text-bg-warning">
-      <svg class="bd-placeholder-img rounded me-2" width="20" height="20" xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false">
-        <rect width="100%" height="100%" fill="#ff0000"></rect>
-      </svg>
-      <strong class="me-auto">&nbsp; Algo salió mal...</strong>
-      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-    </div>
-    <div id="toast-msg-error" class="toast-body h3-a text-dark">
-      <!-- texto id from fblogin.js -->
-    </div>
-  </div>
-
-</header>
 
 <body>
 
+  <!-- Contenedor dinámico usado por fblogin.js al iniciar sesión -->
+  <div id="streaming"></div>
 
-  <!-- Page Content -->
-  <div class="container-fluid pt-4">
-    <div class="row pt-4 mx-2 justify-content-center">
-      <div class="card mb-3 border-light shadow p-3 mb-5 text-bg-light bg-opacity-75 rounded-4"
-        style="max-width: 100rem;">
-        <div class="row no-gutters">
-          <div class="col-lg-5 py-3 px-4">
-            <div class="list-group">
-              <span class="list-group-item list-group-item-action border border-warning border-3 rounded-4 px-4 py-4"
-                aria-current="true">
-                <div class="col-lg pt-3 py-3">
-                  <p class="lead"><span class="fw-bold text-success">Acceso</span> al Ciclo de Actualización Tributaria
-                  </p>
-                  <!-- LogIn Form-->
-                  <form id="loginFB">
-                    <div class="form-floating mb-3">
-                      <input type="email" class="form-control rounded-3" id="email" placeholder="name@ejemplo.com">
-                      <label class="text-primary" for="email">Correo electrónico</label>
-                    </div>
-                    <div class="row">
-                      <div class="col-lg-6">
-                        <div class="form-floating rounded-3 mb-3">
-                          <input type="password" class="form-control" id="password" placeholder="contraseña">
-                          <label class="text-danger" for="password">Contraseña</label>
-                        </div>
-                      </div>
-                      <div class="col-lg-6 d-grid">
-                        <button class="btn btn-lg btn-outline-success mb-3 rounded-4" id="ingresar"
-                          type="submit">Ingresar</button>
-                      </div>
-                    </div>
-                  </form> <!-- LogIn Form -->
-                </div>
-              </span>
+  <!-- Toast de error (Mantiene estructura e IDs para fblogin.js) -->
+  <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 1080;">
+    <div id="errorToast" aria-atomic="true" aria-live="polite"
+      class="toast border-0 shadow-lg rounded-4 overflow-hidden" data-bs-autohide="false" data-bs-animation="true">
+      <div class="toast-header border-0" style="background-color: var(--ed-coral-soft); color: var(--ed-coral);">
+        <i class="bi bi-exclamation-circle-fill me-2"></i>
+        <strong class="me-auto">Algo salió mal...</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+      <div id="toast-msg-error" class="toast-body bg-white text-dark small">
+        <!-- Texto inyectado desde fblogin.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra superior minimalista -->
+  <header class="topbar-ed py-3 sticky-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <a href="index.html" class="d-flex align-items-center text-decoration-none gap-3">
+          <img src="images/logo-ed-siglas.png" class="img-fluid" style="width: 85px;" alt="Estudio Diez" />
+          <span class="vr d-none d-sm-inline-block text-secondary opacity-25"></span>
+          <span class="small fw-semibold d-none d-sm-inline-block" style="color: var(--ed-text-muted);">
+            Área de Suscriptores
+          </span>
+        </a>
+
+        <nav class="d-flex align-items-center gap-1 gap-sm-2">
+          <a href="index.html" class="topbar-link"><i class="bi bi-house-door me-1 d-none d-md-inline"></i>Inicio</a>
+          <a href="eventos.html" class="topbar-link"><i
+              class="bi bi-calendar-event me-1 d-none d-md-inline"></i>Eventos</a>
+          <a href="blog.html" class="topbar-link"><i class="bi bi-journal-text me-1 d-none d-md-inline"></i>Blog</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="container py-4 py-lg-5 flex-grow-1">
+    <div class="row g-4 g-xl-5 align-items-start">
+
+      <!-- Columna Izquierda: Login y Próxima Reunión -->
+      <div class="col-lg-5">
+
+        <!-- Tarjeta de Login -->
+        <div class="card-soft p-4 p-sm-4 mb-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge rounded-pill px-3 py-1"
+              style="background-color: var(--ed-sage-soft); color: var(--ed-sage);">
+              <i class="bi bi-shield-lock-fill me-1"></i>Portal Exclusivo
+            </span>
+          </div>
+          <h1 class="h4 fw-bold mb-1">
+            <span style="color: var(--ed-primary);">Acceso</span> al Ciclo de Actualización Tributaria
+          </h1>
+          <p class="small mb-4" style="color: var(--ed-text-muted);">
+            Ingresá con tus credenciales de suscriptor para acceder a las transmisiones.
+          </p>
+
+          <!-- Formulario LogIn (IDs intactos para fblogin.js) -->
+          <form id="loginFB">
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control rounded-3" id="email" placeholder="nombre@ejemplo.com" required />
+              <label for="email" style="color: var(--ed-text-muted);">Correo electrónico</label>
             </div>
 
-            <!-- REUNIÓN
-            <div class="list-group mt-4">
-              <span class="list-group-item list-group-item-action border border-3 border-success rounded-4" aria-current="true">
-                <div class="h4 pt-3 pb-2 mb-4 text-success border-bottom border-success">
-                  6ta. reunión
+            <div class="row g-2">
+              <div class="col-sm-7">
+                <div class="form-floating mb-3 mb-sm-0">
+                  <input type="password" class="form-control rounded-3" id="password" placeholder="Contraseña"
+                    required />
+                  <label for="password" style="color: var(--ed-text-muted);">Contraseña</label>
                 </div>
-                <h5 class="mb-1 mt-3">Transmisión... <i class="bi bi-broadcast"></i></h5>
-                <p class="mb-4 mt-3 text-center fw-bold fs-2">Ciclo de Actualización Tributaria 2026</p>
-                <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-success"></i> viernes 27/noviembre/2026 a
-                  viernes 04/diciembre/2026 | <i class="bi bi-clock-fill"></i> las 24 hs.</small>
-              </span>
+              </div>
+              <div class="col-sm-5 d-grid">
+                <button class="btn btn-ed-primary rounded-3 py-3 py-sm-0" id="ingresar" type="submit">
+                  Ingresar <i class="bi bi-box-arrow-in-right ms-1"></i>
+                </button>
+              </div>
             </div>
-            FIN REUNIÓN -->
+          </form>
+        </div>
 
-            <!-- REUNIÓN IVA
-            <div class="list-group mt-4">
-              <span class="list-group-item list-group-item-action border border-3 border-primary rounded-4" aria-current="true">
-                <div class="h4 pt-3 pb-2 mb-4 text-primary border-bottom border-primary">
-                  IVA - Análisis y Aplicación Práctica
-                </div>
-                <h5 class="mb-1 mt-3">Transmisión... <i class="bi bi-broadcast"></i></h5>
-                <p class="mb-4 mt-3 text-center fw-bold fs-2">Ciclo de Actualización Tributaria 2026</p>
-                <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-primary"></i> martes 17/noviembre/2026 a
-                  martes 24/noviembre/2026 | <i class="bi bi-clock-fill"></i> las 24 hs.</small>
-              </span>
-            </div>
-            FIN REUNIÓN IVA -->
-
-            <!-- PRÓXIMA REUNIÓN -->
-            <div class="list-group mt-4">
-              <span class="list-group-item list-group-item-action border border-danger border-3 rounded-4"
-                aria-current="true">
-                <div class="h4 pt-3 pb-2 mb-4 text-danger border-bottom border-danger">
-                  Próxima reunión | Ciclo de Actualización Tributaria 2027
-                </div>
-                <p class="mb-4 mt-3 text-center fw-bold fs-2">1era. reunión | Ciclo de Actualión Tributaria</p>
-                <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-danger"></i> fechas a determinar <i
-                    class="bi bi-clock-fill"></i> </small>
-              </span>
-            </div>
-            <!-- FIN PRÓXIMA REUNIÓN -->
-
-            <!-- REUNIÓN POSTERGADA
-                <div class="list-group mt-4">
-                  <span class="list-group-item list-group-item-action border border-danger border-3 rounded-4" aria-current="true">
-                      <div class="h4 pt-3 pb-2 mb-4 text-danger border-bottom border-danger">
-                        Próxima reunión | Ciclo de Actualización Tributaria
-                      </div>
-                    <p class="mb-4 mt-3 text-center fw-bold fs-2">5ta. reunión | Ciclo de Actualión Tributaria</p>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-danger"></i> <span class="text-danger fw-bold">POSTERGADA</span>  </small>
-                  </span>
-                </div>
-                  FIN REUNIÓN POSTERGADA -->
-
-            <p class="mt-4 text-center text-secondary">Copyright &copy;
-              <script>document.write(new Date().getFullYear());</script>. Estudio Diez - Consultores Impositivos. Buenos
-              Aires.
-              Argentina
-            </p>
-
+        <!-- Tarjeta Próxima Reunión -->
+        <div class="notice-card p-4 shadow-sm">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <span class="badge rounded-pill px-3 py-1 fw-semibold"
+              style="background-color: var(--ed-amber-soft); color: var(--ed-amber);">
+              <i class="bi bi-bell-fill me-1"></i>Próxima reunión · Ciclo 2027
+            </span>
           </div>
 
-          <!-- <div class="col-lg mt-3">
-            <div class="row">
-              <div class="col-lg col-sm-12">
-                <div class="list-group shadow">
-                  <span class="list-group-item list-group-item-action border rounded-3" aria-current="true">
-                    <div class="lead pb-2 mb-2 border-bottom border-dark">
-                      1º reunión
-                      <a href="blog/ciclo-1.html" rel="noopener noreferrer"
-                        class="text-decoration-none"><button class="btn btn-warning btn-sm">ver temario</button> </a>
-                    </div>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-success"></i> viernes 20/marzo</small>
-                    <br>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-danger"></i> viernes 27/marzo</small>
-                  </span>
-                </div>
-              </div>
-              <div class="col-lg col-sm-12 pt-lg-0 pt-3">
-                <div class="list-group shadow">
-                  <span class="list-group-item list-group-item-action border rounded-3" aria-current="true">
-                    <div class="lead pb-2 mb-2 border-bottom border-dark">
-                      2º reunión
-                      <a href="blog/ciclo-2.html" rel="noopener noreferrer"
-                        class="text-decoration-none"><button class="btn btn-warning btn-sm">ver temario</button> </a>
-                    </div>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-success"></i> jueves 30/abril</small> <br>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-danger"></i> viernes 08/mayo</small>
-                  </span>
-                </div>
-              </div>
+          <h2 class="h5 fw-bold mt-3 mb-2" style="color: var(--ed-text-main);">
+            1era. reunión | Ciclo de Actualización Tributaria
+          </h2>
+
+          <div class="d-flex align-items-center gap-2 small fw-medium mt-3" style="color: var(--ed-amber);">
+            <i class="bi bi-calendar2-week"></i>
+            <span>19/marzo/2027</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta Inscripción Ciclo 2027 -->
+        <a href="ciclo.html" class="text-decoration-none d-block mt-3">
+          <div class="p-4 rounded-4 shadow-sm d-flex align-items-center justify-content-between gap-3"
+            style="background-color: var(--ed-sage-soft); border: 1px solid #C6E2DA; border-left: 4px solid var(--ed-sage); transition: transform 0.2s ease;">
+            <div>
+              <span class="badge rounded-pill px-2.5 py-1 mb-2 fw-semibold"
+                style="background-color: #FFFFFF; color: var(--ed-sage);">
+                <i class="bi bi-check-circle-fill me-1"></i>Inscripciones abiertas
+              </span>
+              <h3 class="h6 fw-bold mb-1" style="color: var(--ed-text-main);">
+                Abierta la inscripción al Ciclo de Actualización Tributaria 2027
+              </h3>
+              <span class="small fw-medium" style="color: var(--ed-sage);">
+                Ver programa, fechas y aranceles <i class="bi bi-arrow-right ms-1"></i>
+              </span>
             </div>
-            <div class="row">
-              <div class="col-lg col-sm-12">
-                <div class="list-group mt-3 shadow">
-                  <span class="list-group-item list-group-item-action border rounded-3" aria-current="true">
-                    <div class="lead pt-1 pb-2 mb-2 border-bottom border-dark">
-                      GPH
-                      <a href="blog/ciclo-ph.html" rel="noopener noreferrer" class="text-decoration-none"><button class="btn btn-warning btn-sm">ver temario</button> </a>
-                    </div>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-success"></i> fecha a determinar</small>
-                    <br>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-danger"></i> viernes 05/junio/2026</small>
-                  </span>
-                </div>
-              </div>
-              <div class="col-lg col-sm-12">
-                <div class="list-group mt-3 shadow">
-                  <span class="list-group-item list-group-item-action border rounded-3" aria-current="true">
-                    <div class="lead pt-1 pb-2 mb-2 border-bottom border-dark">
-                      3º reunión
-                      <a href="blog/ciclo-3.html" rel="noopener noreferrer" class="text-decoration-none"><button class="btn btn-warning btn-sm">ver temario</button> </a>
-                    </div>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-success"></i> viernes 26/junio</small>
-                    <br>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-danger"></i> viernes 03/julio</small>
-                  </span>
-                </div>
-              </div>
+            <div
+              class="rounded-circle bg-white d-flex align-items-center justify-content-center flex-shrink-0 shadow-sm"
+              style="width: 42px; height: 42px; color: var(--ed-sage);">
+              <i class="bi bi-chevron-right fw-bold"></i>
             </div>
-            <div class="row">
-              <div class="col-lg col-sm-12">
-                <div class="list-group mt-3 shadow">
-                  <span class="list-group-item list-group-item-action border rounded-3" aria-current="true">
-                    <div class="lead pt-1 pb-2 mb-2 border-bottom border-dark">
-                      4º reunión
-                      <a href="blog/ciclo-4.html" rel="noopener noreferrer" class="text-decoration-none"><button class="btn btn-warning btn-sm" disabled>ver temario</button> </a>
-                    </div>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-success"></i> viernes 21/agosto</small>
-                    <br>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-danger"></i> viernes 28/agosto</small>
-                  </span>
-                </div>
-              </div>
-              <div class="col-lg col-sm-12">
-                <div class="list-group mt-3 shadow">
-                  <span class="list-group-item list-group-item-action border rounded-3" aria-current="true">
-                    <div class="lead pt-1 pb-2 mb-2 border-bottom border-dark">
-                      5º reunión
-                      <a href="blog/ciclo-5.html" rel="noopener noreferrer" class="text-decoration-none"><button class="btn btn-warning btn-sm" disabled>ver temario</button> </a>
-                    </div>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-success"></i> jueves 29/octubre</small>
-                    <br>
-                    <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-danger"></i> jueves 05/noviembre</small>
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div class="list-group mt-3 shadow">
-              <span class="list-group-item list-group-item-action border rounded-3" aria-current="true">
-                <div class="lead pt-1 pb-2 mb-2 border-bottom border-dark">
-                  6º reunión
-                  <a href="blog/ciclo-6.html" rel="noopener noreferrer" class="text-decoration-none"><button class="btn btn-warning btn-sm" disabled>ver temario</button> </a>
-                </div>
-                <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-success"></i> viernes 27/noviembre</small>
-                <br>
-                <small class="fw-bold fs-6"><i class="bi bi-circle-fill text-danger"></i> viernes 04/diciembre</small>
+          </div>
+        </a>
+
+        <!-- Tarjeta transmisión reunión
+          <div class="p-4 rounded-4 shadow-sm d-flex align-items-center justify-content-between gap-3"
+            style="background-color: var(--ed-sage-soft); border: 1px solid #C6E2DA; border-left: 4px solid var(--ed-sage); transition: transform 0.2s ease;">
+            <div>
+              <span class="badge rounded-pill px-2.5 py-1 mb-2 fw-semibold"
+                style="background-color: #FFFFFF; color: var(--ed-sage);">
+                <i class="bi bi-check-circle-fill me-1"></i>Estamos transmitiendo <i class="bi bi-broadcast me-1"></i>
+              </span>
+              <h3 class="h6 fw-bold mb-1" style="color: var(--ed-text-main);">
+                1º reunión Ciclo de Actualización Tributaria 2027
+              </h3>
+              <span class="small fw-medium" style="color: var(--ed-sage);">
+                <i class="bi bi-calendar3"></i> 19/marzo/2027 - 26/marzo/2027
               </span>
             </div>
           </div> -->
 
-          <div class="col-lg-2 text-center pt-lg-0 pt-3">
-            <img src="images/logo-ed-siglas.png" class="img-fluid mb-3" style="max-width:5rem" alt="logo Estudio Diez">
-            <br>
-            <div class="list-group">
-              <span class="list-group-item list-group-item-action border rounded-5" aria-current="true">
-                <div class="d-flex w-100 justify-content-between">
-                  <a href="index.html" class="text-decoration-none text-secondary h2-a"><small
-                      class="mb-1 mt-1">Inicio</small></a>
-                  <a href="eventos.html" class="text-decoration-none text-secondary h2-a"><small
-                      class="mb-1 mt-1">Eventos</small></a>
-                  <a href="blog.html" class="text-decoration-none text-secondary h2-a"><small
-                      class="mb-1 mt-1">Blog</small></a>
-                </div>
-              </span>
-            </div>
+      </div>
+
+      <!-- Columna Derecha: Cronograma de Reuniones y Temarios -->
+      <div class="col-lg-7">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+          <div>
+            <span class="small fw-semibold text-uppercase" style="color: var(--ed-primary);">Archivo y Cronograma</span>
+            <h2 class="h4 fw-bold mb-0">Reuniones del Ciclo 2027</h2>
+          </div>
+
+          <!-- Leyenda visual de fechas -->
+          <div class="d-flex align-items-center gap-3 small" style="color: var(--ed-text-muted);">
+            <span><i class="bi bi-circle-fill me-1" style="color: var(--ed-sage); font-size: 0.6rem;"></i>Inicio</span>
+            <span><i class="bi bi-circle-fill me-1" style="color: var(--ed-coral); font-size: 0.6rem;"></i>Cierre</span>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!--Modal -->
+        <div class="row g-3">
+
+          <!-- 1º reunión -->
+          <div class="col-md-6">
+            <div class="meeting-item p-3 h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                <span class="fw-bold font-heading">1º reunión</span>
+                <a href="blog/ciclo-1.html" rel="noopener noreferrer"
+                  class="btn btn-temario-active rounded-pill px-3 py-1 pe-none">
+                  Ver temario <i class="bi bi-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+              <div class="d-flex flex-column gap-2">
+                <div class="date-pill-start d-flex justify-content-between">
+                  <span><i class="bi bi-play-circle-fill me-1"></i>Inicio:</span>
+                  <strong>viernes 19/marzo</strong>
+                </div>
+                <div class="date-pill-end d-flex justify-content-between">
+                  <span><i class="bi bi-stop-circle-fill me-1"></i>Cierre:</span>
+                  <strong>viernes 26/marzo</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2º reunión -->
+          <div class="col-md-6">
+            <div class="meeting-item p-3 h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                <span class="fw-bold font-heading">2º reunión</span>
+                <a href="blog/ciclo-2.html" rel="noopener noreferrer"
+                  class="btn btn-temario-active rounded-pill px-3 py-1 pe-none">
+                  Ver temario <i class="bi bi-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+              <div class="d-flex flex-column gap-2">
+                <div class="date-pill-start d-flex justify-content-between">
+                  <span><i class="bi bi-play-circle-fill me-1"></i>Inicio:</span>
+                  <strong>viernes 21/mayo</strong>
+                </div>
+                <div class="date-pill-end d-flex justify-content-between">
+                  <span><i class="bi bi-stop-circle-fill me-1"></i>Cierre:</span>
+                  <strong>viernes 28/mayo</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GPH -->
+          <div class="col-md-6">
+            <div class="meeting-item p-3 h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                <span class="fw-bold font-heading">GPH</span>
+                <a href="blog/ciclo-ph.html" rel="noopener noreferrer"
+                  class="btn btn-temario-active rounded-pill px-3 py-1 pe-none">
+                  Ver temario <i class="bi bi-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+              <div class="d-flex flex-column gap-2">
+                <div class="date-pill-start d-flex justify-content-between">
+                  <span><i class="bi bi-play-circle-fill me-1"></i>Inicio:</span>
+                  <strong>fecha a determinar</strong>
+                </div>
+                <div class="date-pill-end d-flex justify-content-between">
+                  <span><i class="bi bi-stop-circle-fill me-1"></i>Cierre:</span>
+                  <strong>fecha a determinar</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3º reunión -->
+          <div class="col-md-6">
+            <div class="meeting-item p-3 h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                <span class="fw-bold font-heading">3º reunión</span>
+                <a href="blog/ciclo-3.html" rel="noopener noreferrer"
+                  class="btn btn-temario-active rounded-pill px-3 py-1 pe-none">
+                  Ver temario <i class="bi bi-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+              <div class="d-flex flex-column gap-2">
+                <div class="date-pill-start d-flex justify-content-between">
+                  <span><i class="bi bi-play-circle-fill me-1"></i>Inicio:</span>
+                  <strong>viernes 25/junio</strong>
+                </div>
+                <div class="date-pill-end d-flex justify-content-between">
+                  <span><i class="bi bi-stop-circle-fill me-1"></i>Cierre:</span>
+                  <strong>viernes 02/julio</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4º reunión -->
+          <div class="col-md-6">
+            <div class="meeting-item p-3 h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                <span class="fw-bold font-heading">4º reunión</span>
+                <a href="blog/ciclo-4.html" rel="noopener noreferrer"
+                  class="btn btn-temario-active rounded-pill px-3 py-1 pe-none">
+                  Ver temario <i class="bi bi-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+              <div class="d-flex flex-column gap-2">
+                <div class="date-pill-start d-flex justify-content-between">
+                  <span><i class="bi bi-play-circle-fill me-1"></i>Inicio:</span>
+                  <strong>viernes 27/agosto</strong>
+                </div>
+                <div class="date-pill-end d-flex justify-content-between">
+                  <span><i class="bi bi-stop-circle-fill me-1"></i>Cierre:</span>
+                  <strong>viernes 03/septiembre</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5º reunión -->
+          <div class="col-md-6">
+            <div class="meeting-item p-3 h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                <span class="fw-bold font-heading">5º reunión</span>
+                <a href="blog/ciclo-5.html" rel="noopener noreferrer"
+                  class="btn btn-temario-active rounded-pill px-3 py-1 pe-none">
+                  Ver temario <i class="bi bi-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+              <div class="d-flex flex-column gap-2">
+                <div class="date-pill-start d-flex justify-content-between">
+                  <span><i class="bi bi-play-circle-fill me-1"></i>Inicio:</span>
+                  <strong>viernes 22/octubre</strong>
+                </div>
+                <div class="date-pill-end d-flex justify-content-between">
+                  <span><i class="bi bi-stop-circle-fill me-1"></i>Cierre:</span>
+                  <strong>viernes 29/octubre</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6º reunión -->
+          <div class="col-12">
+            <div class="meeting-item p-3 d-flex flex-column justify-content-between">
+              <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                <span class="fw-bold font-heading">6º reunión</span>
+                <a href="blog/ciclo-6.html" rel="noopener noreferrer"
+                  class="btn btn-temario-active rounded-pill px-3 py-1 pe-none">
+                  Ver temario <i class="bi bi-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+              <div class="row g-2">
+                <div class="col-sm-6">
+                  <div class="date-pill-start d-flex justify-content-between">
+                    <span><i class="bi bi-play-circle-fill me-1"></i>Inicio:</span>
+                    <strong>viernes 26/noviembre</strong>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="date-pill-end d-flex justify-content-between">
+                    <span><i class="bi bi-stop-circle-fill me-1"></i>Cierre:</span>
+                    <strong>viernes 03/diciembre</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer minimalista -->
+  <footer class="py-4 border-top bg-white mt-auto">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small"
+      style="color: var(--ed-text-muted);">
+      <span>Estudio Diez · Consultores Impositivos · Buenos Aires, Argentina</span>
+      <span>&copy; <span id="currentYear"></span> Todos los derechos reservados.</span>
+    </div>
+  </footer>
+
+  <!-- Modal Postergación (ID intacto para reactivarlo cuando lo necesites) -->
   <div class="modal fade" id="quintaReunion" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable modal-xl">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalLabel">5º reunión | Postergación de fecha</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom-0 pb-0 pt-4 px-4">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge rounded-pill px-3 py-1"
+              style="background-color: var(--ed-amber-soft); color: var(--ed-amber);">
+              Comunicado Oficial
+            </span>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <div class="modal-body">
-          <p class="text-start text-dark">
-            Estimado Colega, <br><br>
-            Dado que al día de la fecha no se ha reglamentado la Ley 27.826 (Régimen de Inocencia Fiscal II), hemos
-            decidido posponer la 5ta. Reunión de nuestro Ciclo de Actualidad Tributaria.
-            <br><br>
-            Consideramos que, tratándose de una temática de especial relevancia para el ejercicio profesional, resulta
-            conveniente aguardar hasta contar con las precisiones normativas necesarias que permitan abordar su análisis
-            de manera integral y brindar información clara, actualizada y de utilidad para nuestra labor cotidiana.
-            <br><br>
-            Por tal motivo, una vez publicada la reglamentación del régimen, les haremos saber por esta vía la nueva
-            fecha en que se llevará a cabo nuestro encuentro.
-            <br><br>
-            La grabación de la jornada quedará posteriormente disponible en el área de suscriptores para que pueda ser
-            visualizada durante el plazo oportunamente informado.
-            <br><br>
-            Agradecemos su comprensión.
-            <br><br>
-            Saludos cordiales,
-            <br><br>
-            Por Estudio Diez <br>
-            Departamento de Capacitación <br>
-            <i>"1952-2026. 74 años brindando servicios profesionales"</i>
-          </p>
+        <div class="modal-body px-4 py-3">
+          <h1 class="h5 fw-bold mb-3" id="exampleModalLabel">5º reunión | Postergación de fecha</h1>
+          <div class="small" style="color: var(--ed-text-main); line-height: 1.75;">
+            <p>Estimado Colega,</p>
+            <p>
+              Dado que al día de la fecha no se ha reglamentado la Ley 27.826 (Régimen de Inocencia Fiscal II), hemos
+              decidido posponer la 5ta. Reunión de nuestro Ciclo de Actualidad Tributaria.
+            </p>
+            <p>
+              Consideramos que, tratándose de una temática de especial relevancia para el ejercicio profesional, resulta
+              conveniente aguardar hasta contar con las precisiones normativas necesarias que permitan abordar su
+              análisis de manera integral y brindar información clara, actualizada y de utilidad para nuestra labor
+              cotidiana.
+            </p>
+            <p>
+              Por tal motivo, una vez publicada la reglamentación del régimen, les haremos saber por esta vía la nueva
+              fecha en que se llevará a cabo nuestro encuentro.
+            </p>
+            <p>
+              La grabación de la jornada quedará posteriormente disponible en el área de suscriptores para que pueda ser
+              visualizada durante el plazo oportunamente informado.
+            </p>
+            <p class="mb-2">Agradecemos su comprensión.<br />Saludos cordiales,</p>
+            <p class="mb-0 fw-semibold" style="color: var(--ed-primary);">
+              Por Estudio Diez · Departamento de Capacitación<br />
+              <em class="fw-normal text-muted">"1952-2026. 74 años brindando servicios profesionales"</em>
+            </p>
+          </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cerrar</button>
+        <div class="modal-footer border-top-0 px-4 pb-4">
+          <button type="button" class="btn btn-ed-primary rounded-pill px-4" data-bs-dismiss="modal">Entendido</button>
         </div>
       </div>
     </div>
   </div>
 
-
-  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+  <!-- Bootstrap Bundle JS (Reemplazar src por el CDN de v6.0.0-alpha.2 desde getbootstrap.com) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     crossorigin="anonymous"></script>
 
-  <!-- Bootstrap Bundle with Popper -->
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
-    crossorigin="anonymous"></script>
+  <script>
+    // Año actual en footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-  <script type="text/javascript">
-    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-      return new bootstrap.Tooltip(tooltipTriggerEl)
+    // Inicializar tooltips
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el));
+
+    // Ocultar toast al iniciar (equivalente nativo al script anterior)
+    document.addEventListener('DOMContentLoaded', () => {
+      const toastEl = document.querySelector('.toast');
+      if (toastEl) {
+        const toastInstance = bootstrap.Toast.getOrCreateInstance(toastEl);
+        toastInstance.hide();
+      }
+
+      // Para mostrar el modal de postergación cuando lo necesites, descomenta las 2 líneas siguientes:
+      // const modalReunion = new bootstrap.Modal(document.getElementById('quintaReunion'));
+      // modalReunion.show();
     });
   </script>
 
-  <script type="text/javascript">
-    $(document).ready(function () {
-      $(".toast").toast("hide");
-    });
-
-    /* $(document).ready(function(){
-         $("#quintaReunion").modal("show");
-         }); */
-  </script>
-
-  <!-- Fb Login-->
+  <!-- Firebase Login -->
   <script src="./js/fblogin.js" type="module"></script>
 
 </body>
