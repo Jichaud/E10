@@ -68,6 +68,10 @@ let index = [
         indice: 12785.9321
     },
     {
+        mes: "Noviembre 2026",
+        indice: 12980.6780
+    },
+    {
         mes: "Enero 2025",
         indice: 7864.1257
     },
