@@ -15,6 +15,54 @@ function cargaInicio() {
 cargaInicio();
 
 let novedadesImpositivas = {
+  enero2027: {
+    link: "https://docs.google.com/document/d/1jg1lnEDu_jasa2ROH2ZxoIpUP9IWjSgXnGzrYqhB-lw/edit?tab=t.0",
+    public: "si",
+  },
+  febrero2027: {
+    link: "https://docs.google.com/document/d/11e4m714nFS4VgHbX6Q4c7VknnA9mHGuUkCRVPGGh6sE/edit?tab=t.0",
+    public: "no",
+  },
+  marzo2027: {
+    link: "https://docs.google.com/document/d/1-UJDacQrgDQo5Qoek2nmqTT5-2izlmi991kddl-ikMQ/edit?tab=t.0",
+    public: "no",
+  },
+  abril2027: {
+    link: "https://docs.google.com/document/d/1L0eQU7KHJzatGXyl0DgWWPkAtTv80SSt_B-E68-5ZdY/edit?tab=t.0",
+    public: "no",
+  },
+  mayo2027: {
+    link: "https://docs.google.com/document/d/1xmsuDliK5GBXHXPSKN0gCLVde7vCcD0fKh1bgnerIPA/edit?tab=t.0",
+    public: "no",
+  },
+  junio2027: {
+    link: "https://docs.google.com/document/d/1ALXRAVRbI4teg34HDruLl1chnWG6YeDlpMQwo48HEYs/edit?tab=t.0",
+    public: "no",
+  },
+  julio2027: {
+    link: "https://docs.google.com/document/d/1ToyXpfeyd-5G5BZVZa6act5KiOSWJV4aO5SdjCAddeI/edit?tab=t.0",
+    public: "no",
+  },
+  agosto2027: {
+    link: "https://docs.google.com/document/d/1_OQnCiip-K2TPSPfGdYjJDGg-IAs1JicpSvMs71NqaA/edit?tab=t.0",
+    public: "no",
+  },
+  septiembre2027: {
+    link: "https://docs.google.com/document/d/1dyg-agIdnKpLxrwFiQpiMVNVULJHUbBqqHBQ8RXTmKA/edit?tab=t.0",
+    public: "no",
+  },
+  octubre2027: {
+    link: "https://docs.google.com/document/d/1Y2bsjsyrZzcYrSYkS-zhqQ1zxZUtLYWA4QHYfcAZh7E/edit?tab=t.0",
+    public: "no",
+  },
+  noviembre2027: {
+    link: "https://docs.google.com/document/d/1umXt8JKVKh_BimE7Aa5HXaWoGOhLmB2us4eUBwGs00g/edit?tab=t.0",
+    public: "no",
+  },
+  diciembre2027: {
+    link: "https://docs.google.com/document/d/1e2bO3-XpiZsy3w-Gn2Wa_UTWw9QiYpHlB--RrHVKS9Y/edit?tab=t.0",
+    public: "no",
+  },
   enero2026: {
     link: "https://docs.google.com/document/d/1OXDwE27jZuiTa5I3ZWJdsEtKRIw2SuOWc6GcOVLZuoo/edit?usp=sharing",
     public: "si",
@@ -354,6 +402,31 @@ let novedadesImpositivas = {
 };
 
 let impuestosNovedades = {
+  year2027: {
+    agipLink:
+      "https://docs.google.com/document/d/1-o9WlShkGrcy-S5s8sc3dW0Ot0-_1owr1clkUervgaE/edit?tab=t.0",
+    arbaLink:
+      "https://docs.google.com/document/d/1Zt6siLmXhGQPg8AbMRLLQHhZ2_PaVj9GGAJOD_2FEyM/edit?tab=t.0",
+    bienesPersonalesLink:
+      "https://docs.google.com/document/d/1HR0ytBOaIHenZNeDe15jWOuahG_PkNNIvL3AjjmAcF8/edit?tab=t.0",
+    convenioMultilateralLink:
+      "https://docs.google.com/document/d/18QBqQ-LIArfZF29vDbVvtEuVTiyrS2FgpzYP5TcAhPI/edit?tab=t.0",
+    deInteresLink:
+      "https://docs.google.com/document/d/1QkWln0diHus0lbNO0wKmqvI-epuQgpLrMpiE0QeLok4/edit?tab=t.0",
+    gananciasLink:
+      "https://docs.google.com/document/d/1KDop0yrNlBsAirECdX0cQCHLvUZl4MotKNZXXMoKNWE/edit?tab=t.0",
+    gmpLink: "no",
+    impuestosVariosLink:
+      "https://docs.google.com/document/d/1UTLp7TJvoDXkSHwByoGZs0zBgEuYgKfp45eMb-y5gPk/edit?tab=t.0",
+    ivaLink:
+      "https://docs.google.com/document/d/1xXISW_DQMS2gQR2lwy_bLLKOvGAH99AQ_i-U444QOx0/edit?tab=t.0",
+    monotributoLink:
+      "https://docs.google.com/document/d/1Txaplu1TNRQLoAapwJkmXwdzBu6hRvKGNP-WSYUQco4/edit?tab=t.0",
+    previsionalLink:
+      "https://docs.google.com/document/d/1J_SJ51OdWBRxLS7MMXeuNK17qfmMBFBU88558xgG2Yg/edit?tab=t.0",
+    procedimientoLink:
+      "https://docs.google.com/document/d/1H-4WEqI8ugbjJ59L80kp_Pw9YRWVzldSQtY4QUkokNk/edit?tab=t.0",
+  },
   year2026: {
     agipLink:
       "https://docs.google.com/document/d/1T2D72ivl8R829A4gB6fbuMyG_1v-2O0PsXaWLmo-KD0/edit?usp=sharing",
@@ -554,7 +627,18 @@ $("#verNovedades").on("click", function () {
 
 $("#yearImpuestos").on("change", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    $("#agip").prop("hidden", false);
+    $("#arba").prop("hidden", true);
+    $("#bienesPersonales").prop("hidden", true);
+    $("#convenioMultilateral").prop("hidden", true);
+    $("#ganancias").prop("hidden", false);
+    $("#gmp").prop("hidden", true);
+    $("#impuestosVarios").prop("hidden", false);
+    $("#iva").prop("hidden", false);
+    $("#monotributo").prop("hidden", true);
+    $("#previsional").prop("hidden", false);
+    } else if (yearImpuestos === "2026") {
     $("#agip").prop("hidden", false);
     $("#arba").prop("hidden", false);
     $("#bienesPersonales").prop("hidden", false);
@@ -622,7 +706,9 @@ $("#yearImpuestos").on("change", function () {
 
 $("#agip").on("click", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    agip.onclick = window.open(impuestosNovedades.year2027.agipLink, "");
+  } else if (yearImpuestos === "2026") {
     agip.onclick = window.open(impuestosNovedades.year2026.agipLink, "");
   } else if (yearImpuestos === "2025") {
     agip.onclick = window.open(impuestosNovedades.year2025.agipLink, "");
@@ -647,7 +733,9 @@ $("#agip").on("click", function () {
 
 $("#arba").on("click", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    arba.onclick = window.open(impuestosNovedades.year2027.arbaLink, "");
+  } else if (yearImpuestos === "2026") {
     arba.onclick = window.open(impuestosNovedades.year2026.arbaLink, "");
   } else if (yearImpuestos === "2025") {
     arba.onclick = window.open(impuestosNovedades.year2025.arbaLink, "");
@@ -672,7 +760,12 @@ $("#arba").on("click", function () {
 
 $("#bienesPersonales").on("click", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    bienesPersonales.onclick = window.open(
+      impuestosNovedades.year2027.bienesPersonalesLink,
+      ""
+    );
+  } else if (yearImpuestos === "2026") {
     bienesPersonales.onclick = window.open(
       impuestosNovedades.year2026.bienesPersonalesLink,
       ""
@@ -727,7 +820,12 @@ $("#bienesPersonales").on("click", function () {
 
 $("#convenioMultilateral").on("click", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    convenioMultilateral.onclick = window.open(
+      impuestosNovedades.year2027.convenioMultilateralLink,
+      ""
+    );
+  } else if (yearImpuestos === "2026") {
     convenioMultilateral.onclick = window.open(
       impuestosNovedades.year2026.convenioMultilateralLink,
       ""
@@ -782,7 +880,12 @@ $("#convenioMultilateral").on("click", function () {
 
 $("#deInteres").on("click", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    deInteres.onclick = window.open(
+      impuestosNovedades.year2027.deInteresLink,
+      ""
+    );
+  } else if (yearImpuestos === "2026") {
     deInteres.onclick = window.open(
       impuestosNovedades.year2026.deInteresLink,
       ""
@@ -837,7 +940,12 @@ $("#deInteres").on("click", function () {
 
 $("#ganancias").on("click", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    ganancias.onclick = window.open(
+      impuestosNovedades.year2027.gananciasLink,
+      ""
+    );
+  } else if (yearImpuestos === "2026") {
     ganancias.onclick = window.open(
       impuestosNovedades.year2026.gananciasLink,
       ""
@@ -890,9 +998,25 @@ $("#ganancias").on("click", function () {
   }
 });
 
+$("#gmp").on("click", function () {
+  let yearImpuestos = document.getElementById("yearImpuestos").value;
+  if (yearImpuestos === "2019") {
+    gmp.onclick = window.open(impuestosNovedades.year2019.gmpLink, "");
+  } else if (yearImpuestos === "2018") {
+    gmp.onclick = window.open(impuestosNovedades.year2018.gmpLink, "");
+  } else if (yearImpuestos === "2017") {
+    gmp.onclick = window.open(impuestosNovedades.year2017.gmpLink, "");
+  }
+});
+
 $("#impuestosVarios").on("click", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    impuestosVarios.onclick = window.open(
+      impuestosNovedades.year2027.impuestosVariosLink,
+      ""
+    );
+  } else if (yearImpuestos === "2026") {
     impuestosVarios.onclick = window.open(
       impuestosNovedades.year2026.impuestosVariosLink,
       ""
@@ -947,7 +1071,9 @@ $("#impuestosVarios").on("click", function () {
 
 $("#iva").on("click", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    iva.onclick = window.open(impuestosNovedades.year2027.ivaLink, "");
+  } else if (yearImpuestos === "2026") {
     iva.onclick = window.open(impuestosNovedades.year2026.ivaLink, "");
   } else if (yearImpuestos === "2025") {
     iva.onclick = window.open(impuestosNovedades.year2025.ivaLink, "");
@@ -972,7 +1098,12 @@ $("#iva").on("click", function () {
 
 $("#monotributo").on("click", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    monotributo.onclick = window.open(
+      impuestosNovedades.year2027.monotributoLink,
+      ""
+    );
+  } else if (yearImpuestos === "2026") {
     monotributo.onclick = window.open(
       impuestosNovedades.year2026.monotributoLink,
       ""
@@ -1027,7 +1158,12 @@ $("#monotributo").on("click", function () {
 
 $("#previsional").on("click", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    previsional.onclick = window.open(
+      impuestosNovedades.year2027.previsionalLink,
+      ""
+    );
+  } else if (yearImpuestos === "2026") {
     previsional.onclick = window.open(
       impuestosNovedades.year2026.previsionalLink,
       ""
@@ -1082,7 +1218,12 @@ $("#previsional").on("click", function () {
 
 $("#procedimiento").on("click", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
-  if (yearImpuestos === "2026") {
+  if (yearImpuestos === "2027") {
+    procedimiento.onclick = window.open(
+      impuestosNovedades.year2027.procedimientoLink,
+      ""
+    );
+  } else if (yearImpuestos === "2026") {
     procedimiento.onclick = window.open(
       impuestosNovedades.year2026.procedimientoLink,
       ""
@@ -1137,7 +1278,7 @@ $("#procedimiento").on("click", function () {
 
 $("#ultimaNovedades").on("click", function () {
   window.open(
-    "https://docs.google.com/document/d/1i7CWZvPOvj5QtzwS2kFTzWBAWrZYbeAL4QPq7DHx_8A/edit?usp=sharing",
+    "https://docs.google.com/document/d/1jg1lnEDu_jasa2ROH2ZxoIpUP9IWjSgXnGzrYqhB-lw/edit?tab=t.0",
     ""
   );
 });
