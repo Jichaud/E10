@@ -1262,7 +1262,7 @@ $("#yearImpuestos").on("change", function () {
   let yearImpuestos = document.getElementById("yearImpuestos").value;
   if (yearImpuestos === "2027") {
     $("#agip").prop("hidden", false);
-    $("#arba").prop("hidden", true);
+    $("#arba").prop("hidden", false);
     $("#bienesPersonales").prop("hidden", true);
     $("#convenioMultilateral").prop("hidden", true);
     $("#ganancias").prop("hidden", false);
